@@ -1,0 +1,3 @@
+
+<!doctype html><meta charset="utf-8"><style>body{font:14px system-ui;padding:16px}input,textarea{display:block;width:95%;margin:8px 0}textarea{height:230px}</style>
+<label>Confirm namespace of currently open source document<input id="ns"></label><label>Native reuse plan JSON<textarea id="plan" placeholder='{"namespace":"local-source","layoutId":"1:2","items":[{"targetName":"Unique instance name","componentId":"1:3","textSlots":{"Unique text name":"New label"}}]}'></textarea></label><button id="go">Clone and adapt</button><p id="msg"></p><script>go.onclick=()=>parent.postMessage({pluginMessage:{type:"generate",namespace:ns.value,plan:plan.value}},"*");onmessage=e=>{if(e.data.pluginMessage?.type==="result")msg.textContent=e.data.pluginMessage.message}</script>

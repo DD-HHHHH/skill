@@ -26,3 +26,6 @@ description: 在设计、实现或评审应龙 Arena 桌面 UI 时查阅画板�
 ## 全量收录与跨项目生成（V2）
 
 先执行根目录 `tools/build_registry.py` 建立本地机器可读索引，再遵循 [设计执行协议](../../../core/design-protocol.md)。保留所有历史、隐藏及未命名节点，但只有明确获批的组件和页面可以用于严格复刻。源命名空间与节点 ID 一起使用，不能仅凭节点名称或尺寸匹配。对尚未收录的源文件使用本地只读 Figma exporter，保留原稿及每个页面的导出。输出 Figma、React、Vue 前先按 [设计计划 Schema](../../../core/design-plan.schema.json) 记录同一组源组件、状态、业务插槽和阻塞项。执行 `python3 tools/check_plan.py plan.json`；结构检查不等于真实视觉验收。未知状态、字体缺失或源版本冲突须报告。不得把未授权内部资产加入公开仓库。
+
+## V0.2 execution adapters
+Use `tools/import_fig.py` for local lossless archival and `tools/catalog.py` / `tools/search_catalog.py` for indexed queries. The matcher at `core/match.mjs` requires explicit source approval and permitted business slots. Native reuse plugin: `packages/figma/`; shared React/Vue rendering: `packages/shared/`, `packages/react/`, `packages/vue/`. All implementations must be checked against the original design, and unsupported variants must block strict generation. See `core/implementation-status.md` for current limitations and commands; do not present unverified demo components as original replicas.
