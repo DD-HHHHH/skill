@@ -25,3 +25,7 @@ Run `python3 validation/release_gate.py core/release-report.example.json` to see
 ## Full local binary source decode
 
 See `core/full-decode-status.md` and `tools/decode_kiwi.py`. The two original files have been decoded locally with complete message consumption. Build the source-scoped SQLite index using `tools/build_full_index.py`; all new private source data remains local. Do not treat raw decoding as visual acceptance.
+
+## Full design standards
+
+See `standards/README.md`. Run `tools/extract_standards.py` on both complete local decodes and `tools/query_standard.py` for exact categorized values. The existing component source standards are generated as a GitHub Actions artifact. Full new Drafts standards remain private; no automatic approval of observed values.

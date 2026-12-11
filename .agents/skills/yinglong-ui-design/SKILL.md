@@ -29,3 +29,6 @@ description: 在设计、实现或评审应龙 Arena 桌面 UI 时查阅画板�
 
 ## V0.2 execution adapters
 Use `tools/import_fig.py` for local lossless archival and `tools/catalog.py` / `tools/search_catalog.py` for indexed queries. The matcher at `core/match.mjs` requires explicit source approval and permitted business slots. Native reuse plugin: `packages/figma/`; shared React/Vue rendering: `packages/shared/`, `packages/react/`, `packages/vue/`. All implementations must be checked against the original design, and unsupported variants must block strict generation. See `core/implementation-status.md` for current limitations and commands; do not present unverified demo components as original replicas.
+
+## 原稿全量标准（强制）
+首先读取 [全量设计标准](../../../standards/README.md)。从完整解码源运行 tools/extract_standards.py，将原始节点按九类属性建立 standards.sqlite。按 source + node ID 使用 tools/query_standard.py 查询。定义和观测值必须区分，保留原始变量集合/模式、别名、字体单位、实例覆盖、历史和隐藏状态。原稿字段缺失时回查完整 JSONL，不可凭频率或截图制造规范。严格生成仍要求已审核的组件和页面映射及原稿验收。

@@ -62,3 +62,23 @@ jobs:
           assert s["duplicateNodeIds"]==0 and s["missingParentIds"]==0
           print("Existing component source: exact record counts and full consumption verified")
           PY
+
+      - run: python3 tools/extract_standards.py .private/full-decode .private/standards components
+      - run: |
+          python3 - <<'PY'
+          import json,sqlite3
+          from pathlib import Path
+          p=Path(".private/standards")
+          s=json.loads((p/"summary.json").read_text())["components"]
+          assert s["nodes"]==154584
+          assert s["definitionRecords"]==532
+          with sqlite3.connect(p/"standards.sqlite") as c:
+              assert c.execute("SELECT count(*) FROM standards").fetchone()[0]==154584
+              assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          print("Source-scoped standards extraction verified:",s["nodes"],s["definitionRecords"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yinglong-existing-component-standards
+          path: .private/standards/
+          retention-days: 30
