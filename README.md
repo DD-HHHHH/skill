@@ -1,12 +1,15 @@
 # Yinglong UI Skill
 
-This repository retains the existing design knowledge base under `yinglong/`. The new full-coverage workflow is additive; existing sources and design records are not replaced.
+The original design evidence is retained in `yinglong/`. The cross-target engine is under development; no unverified implementation is an exact replica.
 
-## Work locally
+## Local workflow
 
-1. Follow your organization's permission rules. Do not commit private design files, exported nodes, screenshots or generated inventories to a public repository.
-2. Run `python3 tools/build_registry.py` to index the local source component records, all pages, images, existing artboard metadata, and draft layer database. Output is written under `.private/`.
-3. For additional Figma files, use the read-only exporter in `tools/figma-exporter/`. Open the authorized source file and export each page, then put the JSON exports under `.private/figma-pages/` and rerun the registry builder.
-4. Read `core/design-protocol.md` before generating any UI. Validate a design plan with `python3 tools/check_plan.py plan.json`.
+1. Keep company design assets private and obtain permission before distributing them. Do not commit new exports or private registries to a public repository.
+2. Archive original Figma files: `python3 tools/import_fig.py /path/to/source.fig`.
+3. Export remaining pages using the local read-only plugin in `tools/figma-exporter/`; save to `.private/figma-pages/`.
+4. Run `python3 tools/build_registry.py`, `python3 tools/catalog.py`, and `python3 tools/build_reference_index.py`. Query with `python3 tools/search_catalog.py Button`.
+5. Review actual source variants and layout mappings against the original. Store local request, catalog, approvals and implementation mapping JSON in `.private/`. Run `node tools/compile.mjs request.json catalog.json approvals.json mappings.json output.json`. See `core/compile.mjs` and `tests/compile.test.mjs` for the contract and synthetic example.
+6. Load approved Figma output into `packages/figma/` development plugin in the correct source document. Web output uses the shared renderer from `packages/react/` or `packages/vue/` and `packages/shared/style.css`.
+7. `npm install`, `npm test`, `npm run dev`, `npm run build`. Compare actual original and candidate screenshots using `python3 validation/compare.py reference.png candidate.png` (Pillow required); geometry checker is `validation/geometry.mjs`.
 
-This is a coverage and evidence layer, not a complete React/Vue library or a finished Figma generator. Native rendering, component implementation, font parity, and visual regression remain separate milestones.
+`core/implementation-status.md` records scope and missing coverage. The demo is synthetic, not a source screenshot.

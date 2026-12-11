@@ -19,4 +19,6 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: python -m compileall -q tools validation
+      - run: python tools/build_reference_index.py
       - run: node --check packages/figma/code.js
+      - run: node --check tools/figma-exporter/code.js
