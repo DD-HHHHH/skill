@@ -15,3 +15,9 @@ The original design evidence is retained in `yinglong/`. The cross-target engine
 `core/implementation-status.md` records scope and missing coverage. The demo is synthetic, not a source screenshot.
 
 Reviewed layout mappings now require an explicit `webTree` and `figmaPlacements` keyed by request component ID. Native placement values use `targetId` (original instance node ID), not a layer name. See `tests/compile.test.mjs` for the current synthetic example. Earlier mapping files need migration.
+
+## Bind review to actual source data
+
+After building the local registry, run `python3 tools/evidence.py show <namespace> <node-id>` to obtain the exact record hash. Each local approval needs that `recordSha256`, `reviewedBy` and `reviewEvidence` (real review record, not AI-generated approval). Each mapping needs the same hash and evidence for each reviewed target. The compile CLI now verifies these against SQLite; an old approval without a hash must be reviewed again. Internal evidence paths/reports stay in .private. The program checks existence and identity, not the truth of a reviewer's statement.
+
+Run `python3 validation/release_gate.py core/release-report.example.json` to see the outstanding release requirements. The example intentionally fails until actual evidence is available. Passing engine tests is not a V1.0 release.

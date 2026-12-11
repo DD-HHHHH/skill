@@ -1,0 +1,20 @@
+{
+  "draftsAllPagesVerified": false,
+  "componentLibraryAllPagesVerified": false,
+  "nativeFigmaRuntimeVerified": false,
+  "authorizedDistribution": false,
+  "allRequiredFontsAvailable": false,
+  "originalVisualRegressionPassed": false,
+  "originalInteractionTestsPassed": false,
+  "crossProjectReusePassed": false,
+  "variants": {
+    "required": null,
+    "verified": 0,
+    "evidence": ""
+  },
+  "pageTemplates": {
+    "required": null,
+    "verified": 0,
+    "evidence": ""
+  }
+}
