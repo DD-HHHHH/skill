@@ -103,6 +103,9 @@ python3 validation/compare.py reference.png candidate.png --diff diff.png
 
 ## 5. 验收门槛
 
+执行 [64 项逐页验收清单](../../../validation/yinglong-64-page-acceptance.md)。每个原稿页面都要分别记录 Figma、React、Vue、视觉差异和交互结果；CI 成功不能代替人工视觉验收。
+
+
 每个组件和页面至少检查：
 - 结构：父子层级、组件实例/母版、变体、隐藏/裁切、Z 顺序。
 - 几何：宽高、坐标、约束、Auto Layout、Gap、Padding、响应式行为。

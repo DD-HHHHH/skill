@@ -40,3 +40,7 @@ The 64 unique Figma targets are classified by their exact source titles in [the 
 - GitHub Actions artifact: `yinglong-64-figma-pages-and-standards` (raw page JSONL, complete blob table, embedded images and standards SQLite; 30-day retention).
 
 The CI job verifies all 64 detail documents, page ancestry, source-record hashes, and exported node counts. This artifact is derived only from the component-library `.fig` already tracked in this repository; do not add private Drafts or unapproved sources to this public repository.
+
+## 64-page acceptance
+
+Use [the 64-page Figma / React / Vue acceptance checklist](validation/yinglong-64-page-acceptance.md) for manual source, interaction and visual regression testing.
