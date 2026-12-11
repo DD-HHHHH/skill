@@ -21,3 +21,7 @@ Reviewed layout mappings now require an explicit `webTree` and `figmaPlacements`
 After building the local registry, run `python3 tools/evidence.py show <namespace> <node-id>` to obtain the exact record hash. Each local approval needs that `recordSha256`, `reviewedBy` and `reviewEvidence` (real review record, not AI-generated approval). Each mapping needs the same hash and evidence for each reviewed target. The compile CLI now verifies these against SQLite; an old approval without a hash must be reviewed again. Internal evidence paths/reports stay in .private. The program checks existence and identity, not the truth of a reviewer's statement.
 
 Run `python3 validation/release_gate.py core/release-report.example.json` to see the outstanding release requirements. The example intentionally fails until actual evidence is available. Passing engine tests is not a V1.0 release.
+
+## Full local binary source decode
+
+See `core/full-decode-status.md` and `tools/decode_kiwi.py`. The two original files have been decoded locally with complete message consumption. Build the source-scoped SQLite index using `tools/build_full_index.py`; all new private source data remains local. Do not treat raw decoding as visual acceptance.

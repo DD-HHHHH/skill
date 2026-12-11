@@ -40,3 +40,25 @@ jobs:
       - run: python tools/catalog.py
       - run: python tools/build_variant_candidates.py
       - run: python tools/build_reference_index.py
+
+  decode-existing-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y zstd
+      - run: python3 tools/decode_kiwi.py yinglong/源组件库/应龙组件.fig .private/full-decode/components
+      - run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path(".private/full-decode/components/summary.json").read_text())
+          assert s["nodeRecords"]==154584
+          assert s["pageCount"]==78
+          assert s["blobCount"]==19505
+          assert s["consumedBytes"]==s["decodedMessageBytes"]
+          assert s["duplicateNodeIds"]==0 and s["missingParentIds"]==0
+          print("Existing component source: exact record counts and full consumption verified")
+          PY
