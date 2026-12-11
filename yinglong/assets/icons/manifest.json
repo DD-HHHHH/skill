@@ -1,0 +1,132 @@
+{
+  "search": {
+    "nodeId": "I106001:264286;23025:191086;23025:191080",
+    "slot": [
+      16,
+      16
+    ],
+    "exportViewport": [
+      17,
+      17
+    ],
+    "file": "assets/icons/search.svg",
+    "source": "Figma exportAsync SVG_STRING; preserved source paths and paint"
+  },
+  "calendar": {
+    "nodeId": "I106001:264289;83692:212220",
+    "slot": [
+      18,
+      18
+    ],
+    "exportViewport": [
+      18,
+      18
+    ],
+    "file": "assets/icons/calendar.svg",
+    "source": "Figma exportAsync SVG_STRING; preserved source paths and paint"
+  },
+  "chevron-down": {
+    "nodeId": "I106001:264288;22891:49448",
+    "slot": [
+      18,
+      18
+    ],
+    "exportViewport": [
+      18,
+      18
+    ],
+    "file": "assets/icons/chevron-down.svg",
+    "source": "Figma exportAsync SVG_STRING; preserved source paths and paint"
+  },
+  "tree-caret": {
+    "nodeId": "I105975:251556;84396:207933",
+    "slot": [
+      16,
+      16
+    ],
+    "exportViewport": [
+      16,
+      16
+    ],
+    "file": "assets/icons/tree-caret.svg",
+    "source": "Figma exportAsync SVG_STRING; preserved source paths and paint"
+  },
+  "checkbox-checked": {
+    "nodeId": "105703:350868",
+    "slot": [
+      14,
+      14
+    ],
+    "exportViewport": [
+      14,
+      14
+    ],
+    "file": "assets/icons/checkbox-checked.svg",
+    "source": "Figma exportAsync SVG_STRING; preserved source paths and paint"
+  },
+  "checkbox-empty": {
+    "nodeId": "105538:189131",
+    "slot": [
+      14,
+      14
+    ],
+    "exportViewport": [
+      14,
+      14
+    ],
+    "file": "assets/icons/checkbox-empty.svg",
+    "source": "Figma exportAsync SVG_STRING; preserved source paths and paint"
+  },
+  "checkbox-indeterminate": {
+    "nodeId": "106169:301792",
+    "slot": [
+      14,
+      14
+    ],
+    "exportViewport": [
+      14,
+      14
+    ],
+    "file": "assets/icons/checkbox-indeterminate.svg",
+    "source": "Figma exportAsync SVG_STRING; preserved source paths and paint"
+  },
+  "file-zip": {
+    "nodeId": "102647:228240",
+    "slot": [
+      24,
+      28
+    ],
+    "exportViewport": [
+      25,
+      28
+    ],
+    "file": "assets/icons/file-zip.svg",
+    "source": "Figma exportAsync SVG_STRING; preserved source paths and paint"
+  },
+  "file-png": {
+    "nodeId": "102647:228245",
+    "slot": [
+      24,
+      28
+    ],
+    "exportViewport": [
+      25,
+      28
+    ],
+    "file": "assets/icons/file-png.svg",
+    "source": "Figma exportAsync SVG_STRING; preserved source paths and paint"
+  },
+  "file-txt": {
+    "nodeId": "102647:225385",
+    "slot": [
+      24,
+      28
+    ],
+    "exportViewport": [
+      27,
+      28
+    ],
+    "file": "assets/icons/file-txt.svg",
+    "source": "Figma exportAsync SVG_STRING; preserved source paths and paint"
+  }
+}

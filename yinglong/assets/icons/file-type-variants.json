@@ -1,0 +1,275 @@
+[
+  {
+    "variant": "名称=aasc",
+    "nodeId": "102647:225387",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#5755FF",
+    "mark": "asc",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 11,
+    "asset": null
+  },
+  {
+    "variant": "名称=blf",
+    "nodeId": "102647:225382",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#FF545A",
+    "mark": "blf",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 11,
+    "asset": null
+  },
+  {
+    "variant": "名称=txt",
+    "nodeId": "102647:225385",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#5755FF",
+    "mark": "symbol",
+    "font": null,
+    "fontSize": null,
+    "asset": "assets/icons/file-txt.svg"
+  },
+  {
+    "variant": "名称=aac",
+    "nodeId": "102647:225388",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#FAA919",
+    "mark": "aac",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 11,
+    "asset": null
+  },
+  {
+    "variant": "名称=pcap",
+    "nodeId": "102647:225389",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#FA6F19",
+    "mark": "pcap",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 10,
+    "asset": null
+  },
+  {
+    "variant": "名称=png",
+    "nodeId": "102647:228245",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#FA6F19",
+    "mark": "symbol",
+    "font": null,
+    "fontSize": null,
+    "asset": "assets/icons/file-png.svg"
+  },
+  {
+    "variant": "名称=bag",
+    "nodeId": "102647:228244",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#00A4FD",
+    "mark": "symbol",
+    "font": null,
+    "fontSize": null,
+    "asset": null
+  },
+  {
+    "variant": "名称=mmkv",
+    "nodeId": "102647:228243",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#FAA919",
+    "mark": "symbol",
+    "font": null,
+    "fontSize": null,
+    "asset": null
+  },
+  {
+    "variant": "名称=bs",
+    "nodeId": "102647:228242",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#1FC999",
+    "mark": "bs",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 11,
+    "asset": null
+  },
+  {
+    "variant": "名称=jjson",
+    "nodeId": "102647:228241",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#5755FF",
+    "mark": "symbol",
+    "font": null,
+    "fontSize": null,
+    "asset": null
+  },
+  {
+    "variant": "名称=zip",
+    "nodeId": "102647:228240",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#3FC143",
+    "mark": "symbol",
+    "font": null,
+    "fontSize": null,
+    "asset": "assets/icons/file-zip.svg"
+  },
+  {
+    "variant": "名称=jpeg",
+    "nodeId": "102647:225383",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#3FC143",
+    "mark": "symbol",
+    "font": null,
+    "fontSize": null,
+    "asset": null
+  },
+  {
+    "variant": "名称=aavi",
+    "nodeId": "102647:225384",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#722ED1",
+    "mark": "symbol",
+    "font": null,
+    "fontSize": null,
+    "asset": null
+  },
+  {
+    "variant": "名称=pcd",
+    "nodeId": "102647:225390",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#00A4FD",
+    "mark": "pcd",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 11,
+    "asset": null
+  },
+  {
+    "variant": "名称=folder",
+    "nodeId": "102647:225386",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#FF54A1",
+    "mark": "symbol",
+    "font": null,
+    "fontSize": null,
+    "asset": null
+  },
+  {
+    "variant": "名称=mf4",
+    "nodeId": "102647:228246",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#1FC999",
+    "mark": "mf4",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 11,
+    "asset": null
+  },
+  {
+    "variant": "名称=csv",
+    "nodeId": "102647:228247",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#722ED1",
+    "mark": "csv",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 11,
+    "asset": null
+  },
+  {
+    "variant": "名称=s8",
+    "nodeId": "102647:228248",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#5755FF",
+    "mark": "s8",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 11,
+    "asset": null
+  },
+  {
+    "variant": "名称=idx",
+    "nodeId": "102647:228249",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#FF545A",
+    "mark": "idx",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 11,
+    "asset": null
+  },
+  {
+    "variant": "名称=idy",
+    "nodeId": "102647:228250",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#3FC143",
+    "mark": "idy",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 11,
+    "asset": null
+  },
+  {
+    "variant": "名称=rec",
+    "nodeId": "102647:228251",
+    "slot": [
+      24,
+      28
+    ],
+    "bodyColor": "#00A4FD",
+    "mark": "rec",
+    "font": "D-DIN-PRO/SemiBold",
+    "fontSize": 11,
+    "asset": null
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "key": "keyboard",
+    "id": "106075:220866",
+    "name": "键盘 1",
+    "w": 24,
+    "h": 24
+  },
+  {
+    "key": "send-task",
+    "id": "106001:264055",
+    "name": "Frame",
+    "w": 16,
+    "h": 16
+  },
+  {
+    "key": "previous-frame",
+    "id": "105967:248077",
+    "name": "Frame",
+    "w": 32,
+    "h": 32
+  },
+  {
+    "key": "play-toggle",
+    "id": "105967:248080",
+    "name": "Frame",
+    "w": 40,
+    "h": 40
+  },
+  {
+    "key": "next-frame",
+    "id": "105967:248083",
+    "name": "Frame",
+    "w": 32,
+    "h": 32
+  },
+  {
+    "key": "timeline-cursor",
+    "id": "105967:248103",
+    "name": "Ellipse 4",
+    "w": 12,
+    "h": 12
+  },
+  {
+    "key": "slice-panel-icon",
+    "id": "105975:258065",
+    "name": "Frame 2116766048",
+    "w": 20,
+    "h": 20
+  },
+  {
+    "key": "trajectory-panel-icon",
+    "id": "105975:256765",
+    "name": "Frame 2116766048",
+    "w": 20,
+    "h": 20
+  },
+  {
+    "key": "sidebar-brand",
+    "id": "I105975:253265;101199:60597",
+    "name": "侧栏并列品牌图形",
+    "w": 42.257362365722656,
+    "h": 19
+  },
+  {
+    "key": "../figures/应龙侧栏造型-3x.png",
+    "id": "I105975:253265;101199:60677",
+    "name": "Logo",
+    "w": 36,
+    "h": 36,
+    "scale": 3
+  }
+]

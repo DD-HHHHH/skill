@@ -1,0 +1,52 @@
+﻿node_id,source_name,type,width,height,second_pass_detail
+2552:19802,Table Cell-Basic,COMPONENT,236.66665649414062,36,sample attributes reread
+2552:19578,Table Cell-Basic,COMPONENT,236.66665649414062,36,sample attributes reread
+2254:8491,Rectangle 34624304,COMPONENT,280,280,inventory; see v1 for previously detailed samples
+3142:36447,Frame 2116765992,COMPONENT,280,244,inventory; see v1 for previously detailed samples
+101116:81995,Frame 2116766064,COMPONENT,362,48,sample attributes reread
+105629:227650,Frame 2116766482,COMPONENT,402,140,sample attributes reread
+105648:246350,Frame 2116766570,COMPONENT,402,140,sample attributes reread
+105648:246351,Frame 2116766584,COMPONENT,402,140,sample attributes reread
+105808:142949,Frame 2116767037,COMPONENT,402,140,sample attributes reread
+101172:137603,Frame 2116766499,COMPONENT,318,243,inventory; see v1 for previously detailed samples
+101199:61178,Menu 侧边菜单导航,COMPONENT,200,1080,inventory; see v1 for previously detailed samples
+101111:105675,Frame 2116766064,COMPONENT,1656,60,sample attributes reread
+101186:59371,Frame 2116766064,COMPONENT,1656,60,sample attributes reread
+102283:146421,Frame 2116766482,COMPONENT,611,76,sample attributes reread
+102315:158505,Frame 2116766482,COMPONENT,611,78,sample attributes reread
+102745:96189,Rectangle 46232435,COMPONENT,1920,1080,inventory; see v1 for previously detailed samples
+4383:120896,Frame 2116766482,COMPONENT,402,116,sample attributes reread
+101167:86502,Frame 2116766064,COMPONENT,1656,60,sample attributes reread
+101167:88790,Frame 2116766064,COMPONENT,1656,60,sample attributes reread
+101172:148727,Frame 2116766482,COMPONENT,318,271,sample attributes reread
+100487:166165,Frame 2116766073,COMPONENT,402,134,inventory; see v1 for previously detailed samples
+102582:97800,Tag 标签,COMPONENT,66,20,inventory; see v1 for previously detailed samples
+102647:228406,Component 1,COMPONENT_SET,478,139,inventory; see v1 for previously detailed samples
+102647:225387,名称=aasc,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:225382,名称=blf,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:225385,名称=txt,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:225388,名称=aac,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:225389,名称=pcap,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228245,名称=png,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228244,名称=bag,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228243,名称=mmkv,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228242,名称=bs,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228241,名称=jjson,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228240,名称=zip,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:225383,名称=jpeg,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:225384,名称=aavi,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:225390,名称=pcd,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:225386,名称=folder,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228246,名称=mf4,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228247,名称=csv,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228248,名称=s8,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228249,名称=idx,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228250,名称=idy,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+102647:228251,名称=rec,COMPONENT,24,28,inventory; see v1 for previously detailed samples
+103069:318830,Frame 2116766134,COMPONENT,836,55,sample attributes reread
+105172:271717,Frame 2116766126,COMPONENT,402,134,sample attributes reread
+106167:301034,Frame 2116766750,COMPONENT,402,134,sample attributes reread
+102726:250417,Frame 2116766482,COMPONENT,402,116,sample attributes reread
+105962:246559,Content,COMPONENT,260,77,inventory; see v1 for previously detailed samples
+105975:256805,Content,COMPONENT,281,20,inventory; see v1 for previously detailed samples
+105975:249688,Tag 标签,COMPONENT,560,30,sample attributes reread
