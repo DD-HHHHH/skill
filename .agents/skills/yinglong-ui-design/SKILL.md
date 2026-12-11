@@ -134,3 +134,6 @@ python3 validation/compare.py reference.png candidate.png --diff diff.png
 - 当前引擎与 demo 的边界见 `core/implementation-status.md`。
 
 源数据收录完整不等于所有组件均已实现或通过视觉回归；发布前必须满足 `validation/release_gate.py` 的真实证据要求。
+## Drafts 业务页面原稿
+
+复刻数据挖掘、数据需求、数据池、质检等业务页面时，先按[Drafts 页面目录](../../../yinglong/Drafts/README.md)匹配原稿标题与节点。使用 Drafts 目录的 query.py 读取目标树和实例覆盖，按 images.json 取图，再与组件规范对照。
