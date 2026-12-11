@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>body{font:14px system-ui;padding:16px}input,button{margin:8px 0;padding:8px}input{width:95%}#files a{display:block;margin:5px}</style>
+<label>Unique source namespace <input id="ns" placeholder="source-version-id"></label>
+<label><input style="width:auto" type="checkbox" id="all" checked> All pages</label><br>
+<button id="go">Prepare local page exports</button><p id="status"></p><div id="files"></div>
+<script>
+const go=document.getElementById('go'),status=document.getElementById('status'),files=document.getElementById('files');
+go.onclick=()=>{go.disabled=true;status.textContent='Reading source pages';parent.postMessage({pluginMessage:{type:'export',namespace:document.getElementById('ns').value,all:document.getElementById('all').checked}},'*')};
+onmessage=e=>{const m=e.data.pluginMessage;if(!m)return;if(m.type==='page'){
+const data=m.data,a=document.createElement('a');a.download=(data.namespace+'-'+data.pageId).replace(/[^a-zA-Z0-9_-]/g,'_')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.textContent=data.pageName+' ('+data.nodes.length+' nodes)';files.appendChild(a);
+}else if(m.type==='done'||m.type==='error'){go.disabled=false;status.textContent=m.type==='done'?'Ready: download each page below. '+m.pages+' pages':m.message}};
+</script>
