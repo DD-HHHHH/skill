@@ -22,3 +22,7 @@ npm run build
 ```
 
 The .private output must remain local. Do not call this a complete V1.0 until all original variants and layouts have verified source mapping, native and frontend implementations, and passing reference comparisons.
+
+## Verified existing-corpus coverage
+
+CI run 48711357225 completed the coverage job: 293,566 distinct source-scoped node records, zero duplicate IDs, and no missing files from existing page/image manifests. This is coverage of the existing repository corpus, not the entire newly supplied Drafts binary. The browser test initially failed at navigation because baseURL was missing; this revision corrects that configuration. Native Figma runtime and reference visual validation remain pending.
