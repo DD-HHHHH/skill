@@ -1,0 +1,60 @@
+{
+  "source": "Locally decoded supplied Figma files; aggregate only",
+  "drafts": {
+    "nodes": 371993,
+    "pages": 14,
+    "definitions": {
+      "FILL": 495,
+      "TEXT": 108,
+      "EFFECT": 27,
+      "GRID": 0,
+      "VARIABLE": 489,
+      "VARIABLE_SET": 49
+    },
+    "groups": {
+      "identity": 371993,
+      "geometry": 370217,
+      "paint": 370138,
+      "component": 195267,
+      "vector": 204700,
+      "bindings": 182645,
+      "layout": 231601,
+      "typography": 76555,
+      "interaction": 10079
+    }
+  },
+  "components": {
+    "nodes": 154584,
+    "pages": 78,
+    "definitions": {
+      "FILL": 195,
+      "TEXT": 42,
+      "EFFECT": 14,
+      "GRID": 2,
+      "VARIABLE": 257,
+      "VARIABLE_SET": 22
+    },
+    "groups": {
+      "identity": 154584,
+      "geometry": 154309,
+      "paint": 154317,
+      "layout": 117555,
+      "vector": 82285,
+      "typography": 24835,
+      "bindings": 88588,
+      "component": 98268,
+      "interaction": 8085
+    }
+  },
+  "totals": {
+    "nodes": 526577,
+    "pages": 92,
+    "definitions": 1700
+  },
+  "githubArtifact": {
+    "scope": "Existing component library only",
+    "run": 48714008976,
+    "id": 16487192887
+  },
+  "note": "Counts are raw definitions including historical/deleted/imported records. Coverage counts indicate presence of grouped properties, not approved or implemented variants."
+}

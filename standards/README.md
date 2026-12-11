@@ -29,3 +29,7 @@ python3 tools/query_standard.py components 21:92 --group typography
 ```
 
 The GitHub Actions standards job generates a downloadable standards artifact from the existing component-library source that is already in the repository; new Drafts private data is not pushed. No screenshots, new source binaries or font files are published.
+
+## Verified baseline and downloadable artifact
+
+See [source-baseline.md](source-baseline.md), [coverage-summary.json](coverage-summary.json) and [application-token-index.json](application-token-index.json). The existing component-library standards artifact was successfully uploaded in CI run 48714008976 (154,584 records, 532 definitions, SQLite integrity check passed). The full new Drafts data remains local.
