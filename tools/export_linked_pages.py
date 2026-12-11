@@ -82,12 +82,12 @@ def export(decode_root: pathlib.Path, db_path: pathlib.Path, fig_path: pathlib.P
                 if not node_id:
                     continue
                 expected_hash = record_hash_by_id.get(node_id)
-                actual_hash = hashlib.sha256(line.rstrip("\\n").encode("utf-8")).hexdigest()
+                actual_hash = hashlib.sha256(line.rstrip("\n").encode("utf-8")).hexdigest()
                 if expected_hash is None or actual_hash != expected_hash:
                     raise AssertionError(f"raw node hash mismatch or unknown node: {node_id}")
                 owner = resolve_owner(node_id, page_roots, parent_by_id, cache)
                 if owner in writers:
-                    writers[owner].write(line if line.endswith("\\n") else line + "\\n")
+                    writers[owner].write(line if line.endswith("\n") else line + "\n")
                     counts[owner] += 1
     finally:
         for writer in writers.values():
