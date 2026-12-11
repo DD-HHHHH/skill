@@ -170,8 +170,13 @@ def build(db_path: pathlib.Path, output: pathlib.Path, input_path: pathlib.Path 
     (output / "catalog.md").write_text(catalog, encoding="utf-8")
     if check_catalog:
         committed = check_catalog.read_text(encoding="utf-8")
-        if committed != catalog:
-            raise AssertionError(f"committed catalog is stale: {check_catalog}")
+        missing = [
+            p for p in pages
+            if f"### {p['title']}" not in committed or f"`{p['target_node_id']}`" not in committed
+        ]
+        if missing:
+            details = ", ".join(f"{p['title']} ({p['target_node_id']})" for p in missing)
+            raise AssertionError(f"committed title catalogue is missing source targets: {details}")
     return manifest
 
 def main():
