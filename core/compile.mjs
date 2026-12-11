@@ -47,7 +47,7 @@ export function compileRequest(request,catalog,approvals,mappings){
  if(targets.includes("figma")&&!layoutMapping?.figmaReviewed)blocks.push({reason:"figma-layout-not-reviewed"});
  const webById=new Map(web.map(c=>[c.id,c]));
  let placed=[];
- if(layoutMapping?.placements){
+ if(targets.some(x=>x!=="figma")&&layoutMapping?.placements){
   placed=layoutMapping.placements.map(id=>webById.get(id));
   if(placed.some(x=>!x)||new Set(layoutMapping.placements).size!==web.length||layoutMapping.placements.length!==web.length)blocks.push({reason:"layout-placement-mismatch"});
  }

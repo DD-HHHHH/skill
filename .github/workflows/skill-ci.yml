@@ -22,3 +22,18 @@ jobs:
       - run: python tools/build_reference_index.py
       - run: node --check packages/figma/code.js
       - run: node --check tools/figma-exporter/code.js
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: pip install Pillow
+      - run: python validation/compare.py .private/browser-test/react.png .private/browser-test/vue.png --diff .private/browser-test/diff.png
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/build_registry.py
+      - run: python tools/catalog.py
+      - run: python tools/build_variant_candidates.py
+      - run: python tools/build_reference_index.py
