@@ -26,3 +26,6 @@ The .private output must remain local. Do not call this a complete V1.0 until al
 ## Verified existing-corpus coverage
 
 CI run 48711357225 completed the coverage job: 293,566 distinct source-scoped node records, zero duplicate IDs, and no missing files from existing page/image manifests. This is coverage of the existing repository corpus, not the entire newly supplied Drafts binary. The browser test initially failed at navigation because baseURL was missing; this revision corrects that configuration. Native Figma runtime and reference visual validation remain pending.
+
+## Review hardening
+CI 48711737607 passed 9 unit/SSR tests, production build, a Chromium interaction test and synthetic React/Vue comparison (12 changed pixels of 514064). The next revision rejects duplicate request identities, namespace collisions, unsupported slot types, missing approved explicit layout trees and duplicate native placements. Native targets use source instance IDs and structural paths into the cloned layout, not ambiguous names. This is not Figma runtime verification. Review flags still require actual source comparison.

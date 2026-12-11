@@ -13,3 +13,5 @@ The original design evidence is retained in `yinglong/`. The cross-target engine
 7. `npm install`, `npm test`, `npm run dev`, `npm run build`. Compare actual original and candidate screenshots using `python3 validation/compare.py reference.png candidate.png` (Pillow required); geometry checker is `validation/geometry.mjs`.
 
 `core/implementation-status.md` records scope and missing coverage. The demo is synthetic, not a source screenshot.
+
+Reviewed layout mappings now require an explicit `webTree` and `figmaPlacements` keyed by request component ID. Native placement values use `targetId` (original instance node ID), not a layer name. See `tests/compile.test.mjs` for the current synthetic example. Earlier mapping files need migration.
