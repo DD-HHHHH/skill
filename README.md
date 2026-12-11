@@ -29,3 +29,14 @@ See `core/full-decode-status.md` and `tools/decode_kiwi.py`. The two original fi
 ## Full design standards
 
 See `standards/README.md`. Run `tools/extract_standards.py` on both complete local decodes and `tools/query_standard.py` for exact categorized values. The existing component source standards are generated as a GitHub Actions artifact. Full new Drafts standards remain private; no automatic approval of observed values.
+
+## User-supplied Figma coverage
+
+The 64 unique Figma targets are classified by their exact source titles in [the component index](yinglong/组件终极形态/README.md). All 64 targets resolve against the tracked source archive; 59 targets are Canvas nodes and 5 are Frames whose complete parent Canvas pages are included. The current source snapshot contains 92,584 nodes across these 64 Canvas subtrees and 653 first-level nodes.
+
+- Target ID/title/category input: [standards/figma-link-input.json](standards/figma-link-input.json)
+- Human catalogue: [standards/figma-link-catalog.md](standards/figma-link-catalog.md)
+- Skill instructions: [.agents/skills/yinglong-ui-design/SKILL.md](.agents/skills/yinglong-ui-design/SKILL.md)
+- GitHub Actions artifact: `yinglong-64-figma-pages-and-standards` (raw page JSONL, complete blob table, embedded images and standards SQLite; 30-day retention).
+
+The CI job verifies all 64 detail documents, page ancestry, source-record hashes, and exported node counts. This artifact is derived only from the component-library `.fig` already tracked in this repository; do not add private Drafts or unapproved sources to this public repository.

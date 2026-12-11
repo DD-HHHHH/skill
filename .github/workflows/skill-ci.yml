@@ -77,8 +77,26 @@ jobs:
               assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
           print("Source-scoped standards extraction verified:",s["nodes"],s["definitionRecords"])
           PY
+      - run: python3 tools/build_linked_page_manifest.py .private/standards/standards.sqlite .private/linked-page-manifest
+      - run: python3 tools/verify_linked_pages.py .private/standards/standards.sqlite --manifest .private/linked-page-manifest/manifest.json
+      - run: python3 tools/export_linked_pages.py .private/full-decode/components .private/standards/standards.sqlite yinglong/源组件库/应龙组件.fig .private/linked-pages --manifest .private/linked-page-manifest/manifest.json
+      - run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path(".private/linked-pages/index.json")
+          s=json.loads(p.read_text())
+          assert len(s["pages"])==64
+          assert s["verification"]["linked_targets"]==64
+          assert s["verification"]["page_subtree_node_records"]==92584
+          assert s["asset_image_count"]==505
+          print("All user-supplied Figma pages exported:",len(s["pages"]),s["verification"]["page_subtree_node_records"],"nodes",s["asset_image_count"],"images")
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: yinglong-existing-component-standards
-          path: .private/standards/
+          name: yinglong-64-figma-pages-and-standards
+          path: |
+            .private/standards/
+            .private/linked-pages/
+          compression-level: 1
           retention-days: 30

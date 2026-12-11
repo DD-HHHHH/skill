@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0.0",
+  "source_file_key": "hlkWHmQ40OZxxnxKEI1x3o",
+  "source_name": "应龙组件_终极形态",
+  "targets": [
+    {
+      "node_id": "0:1",
+      "title": "Styles 全局样式",
+      "category": "01-foundations"
+    },
+    {
+      "node_id": "63959:213876",
+      "title": "Template 页面模版 📑",
+      "category": "02-page-templates"
+    },
+    {
+      "node_id": "147316:31294",
+      "title": "✨ AIChat 🎨🌟",
+      "category": "03-ai-experience"
+    },
+    {
+      "node_id": "30382:113576",
+      "title": "Button 按钮✅️",
+      "category": "04-basic-components"
+    },
+    {
+      "node_id": "30445:122549",
+      "title": "Divider 分割线✅️",
+      "category": "04-basic-components"
+    },
+    {
+      "node_id": "22069:32294",
+      "title": "Icon 图标✅️",
+      "category": "04-basic-components"
+    },
+    {
+      "node_id": "69043:216748",
+      "title": "Link 链接✅️",
+      "category": "04-basic-components"
+    },
+    {
+      "node_id": "44474:319685",
+      "title": "Anchor 锚点✅️",
+      "category": "05-navigation"
+    },
+    {
+      "node_id": "87935:157505",
+      "title": "BackTop 返回顶部✅️",
+      "category": "05-navigation"
+    },
+    {
+      "node_id": "43652:307932",
+      "title": "Breadcrumb 面包屑✅️",
+      "category": "05-navigation"
+    },
+    {
+      "node_id": "24901:36226",
+      "title": "Dropdown 下拉菜单✅️",
+      "category": "05-navigation"
+    },
+    {
+      "node_id": "35282:32783",
+      "title": "Menu 导航菜单✅️",
+      "category": "05-navigation"
+    },
+    {
+      "node_id": "45562:332659",
+      "title": "Pagination 分页✅️",
+      "category": "05-navigation"
+    },
+    {
+      "node_id": "43752:306570",
+      "title": "Steps 步骤条✅️",
+      "category": "05-navigation"
+    },
+    {
+      "node_id": "87128:156921",
+      "title": "StickyTool 侧边栏",
+      "category": "05-navigation"
+    },
+    {
+      "node_id": "35336:295539",
+      "title": "Tabs 选项卡✅️",
+      "category": "05-navigation"
+    },
+    {
+      "node_id": "46236:328290",
+      "title": "Cascader 级联选择器✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "43626:307824",
+      "title": "Checkbox 多选框✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "74957:229661",
+      "title": "ColorPicker 颜色选择器",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "30345:106262",
+      "title": "DatePicker 日期选择器✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "39306:305660",
+      "title": "Form 表单✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "24929:36227",
+      "title": "Input 输入框✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "115409:3186",
+      "title": "InputAdornment 输入装饰器✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "42459:300256",
+      "title": "InputNumber 数字输入框✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "43606:304677",
+      "title": "Radio 单选框✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "72086:226133",
+      "title": "Search 搜索✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "30450:105768",
+      "title": "Select 选择器✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "46618:337304",
+      "title": "Slider 滑块✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "45757:378235",
+      "title": "Switch 开关✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "30344:105678",
+      "title": "TimePicker 时间选择器✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "46709:352686",
+      "title": "Transfer 穿梭框✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "43937:309296",
+      "title": "Upload 上传✅️",
+      "category": "06-form-input"
+    },
+    {
+      "node_id": "48508:519809",
+      "title": "Avatar 头像✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "46283:335213",
+      "title": "Badge 徽标✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "45690:372729",
+      "title": "Calendar 日历",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "73982:226298",
+      "title": "Card 卡片✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "27782:86747",
+      "title": "Collapse 折叠面板✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "48167:516148",
+      "title": "Comment 评论 ✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "94093:157152",
+      "title": "Descriptions 描述",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "134323:63004",
+      "title": "Empty 空状态✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "98004:157568",
+      "title": "ImageViewer 图片预览✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "44408:311307",
+      "title": "List 列表",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "45334:322289",
+      "title": "Progress 进度条✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "147916:3568",
+      "title": "QRCode 二维码",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "30938:112261",
+      "title": "Rate 评分✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "42210:300233",
+      "title": "Skeleton 骨架屏✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "91847:157166",
+      "title": "Statistic 统计数值",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "46868:353120",
+      "title": "Table 表格✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "31256:112577",
+      "title": "Tag 标签✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "73586:226339",
+      "title": "Timeline 时间轴✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "44907:322227",
+      "title": "Tooltip 文字提示✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "49473:473352",
+      "title": "Tree 树结构✅️",
+      "category": "07-data-display"
+    },
+    {
+      "node_id": "50063:541914",
+      "title": "Alert 警告✅️",
+      "category": "08-feedback"
+    },
+    {
+      "node_id": "41952:300048",
+      "title": "Dialog 对话框✅️",
+      "category": "08-feedback"
+    },
+    {
+      "node_id": "45841:327431",
+      "title": "Drawer 抽屉✅️",
+      "category": "08-feedback"
+    },
+    {
+      "node_id": "45921:328218",
+      "title": "Loading 加载中✅️",
+      "category": "08-feedback"
+    },
+    {
+      "node_id": "46808:353123",
+      "title": "Message 全局提示✅️",
+      "category": "08-feedback"
+    },
+    {
+      "node_id": "45829:327191",
+      "title": "Notification 消息通知✅️",
+      "category": "08-feedback"
+    },
+    {
+      "node_id": "45434:322799",
+      "title": "Popconfirm 气泡确认框✅️",
+      "category": "08-feedback"
+    },
+    {
+      "node_id": "134607:61250",
+      "title": "Guide-demo 用户引导示例",
+      "category": "09-layout-and-pattern-demos"
+    },
+    {
+      "node_id": "48218:528833",
+      "title": "Layout-demo 布局示例",
+      "category": "09-layout-and-pattern-demos"
+    },
+    {
+      "node_id": "72265:226134",
+      "title": "Swiper-demo 轮播框示例",
+      "category": "09-layout-and-pattern-demos"
+    },
+    {
+      "node_id": "110218:1251",
+      "title": "Typography-demo 排版示例",
+      "category": "09-layout-and-pattern-demos"
+    },
+    {
+      "node_id": "74762:227462",
+      "title": "Watermark 水印示例",
+      "category": "09-layout-and-pattern-demos"
+    }
+  ]
+}
