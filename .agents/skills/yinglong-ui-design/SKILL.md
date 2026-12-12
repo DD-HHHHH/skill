@@ -1,24 +1,145 @@
 ---
 name: yinglong-ui-design
-description: 在设计、实现或评审应龙 Arena 桌面 UI 时查阅画板、节点尺寸、组件变体、颜色、字体和布局。适用于数据池、数据集、质检、切片、结果集和历史任务页面。
+description: 在设计、实现或评审应龙 Arena 桌面 UI 时查阅完整 Figma 设计体系，并将同一套规范复用到 Figma、React 与 Vue。适用于 HTML 原型改版、数据挖掘、数据池、数据集、质检、切片、结果集、历史任务、AIChat、组件库和页面模板。
 ---
 
-# 应龙 UI 设计标准
+# Yinglong Design System Skill
 
-参考资料位于本仓库的 `yinglong/` 目录。从 [设计标准](../../../yinglong/设计标准.md) 开始，根据页面场景、画板尺寸和节点 ID 选择对应画板。
+本 Skill 的目标是：让不同项目复用应龙设计体系时，保留原稿视觉语言、组件结构、布局行为与交互规则，只替换明确允许的业务内容。Figma、React、Vue 必须共用同一份 source mapping，不允许三个目标各自猜测设计。
 
-- 查看具体部件时，阅读 [节点拆解](../../../yinglong/节点拆解.md)。需要确认坐标或子图层时，从仓库根目录运行 `python3 yinglong/tools/lookup.py '106001:264053' --children`，替换成目标节点 ID。
-- 需要核对组件变体、交互或设计资产时，按 [参考包索引](../../../yinglong/README.md) 定位参考文档、图标、token 和截图。
-- 记录尺寸时注明画板、节点和坐标基准。优先使用图层数据和已有项目组件。截图用于核对视觉效果。
+## 数据挖掘页面的首次生成
 
-## 应龙组件_终极形态
+收到“用应龙 Skill 改这个 HTML”时，先读取输入页面的标题、导航和主要操作。匹配到数据挖掘任务页时，从本 Skill 自带的[数据挖掘 HTML 模板](assets/data-mining.html)开始。HTML 输出可直接复制模板，再接入输入页的任务数据、筛选和事件。React 或 Vue 输出复用模板的页面结构、样式与内嵌素材。保留用户原有业务功能，交付前逐项操作验证。
 
-使用 [64 个原稿条目的索引](../../../yinglong/组件终极形态/README.md) 按 Figma 页面标题或节点 ID 查找全局样式、页面模版和组件。先看 Styles、Layout-demo 和 Typography-demo，再打开目标组件条目。
+该模板保存了上次校正后的实现。对应 Drafts 画板为 `108732:251141`。在 1921 × 1080 视口打开生成页，检查标题与页签并列、侧栏下部龙鳞纹理可见。用浏览器测量首卡左上角 (231, 152)、卡片 402 × 140 px、行列间距各 16 px，以及分页左上角 (231, 1016)。检查卡片与列表切换、任务字段展开、筛选和新建入口。在窄屏单独检查横向溢出。这组坐标仅适用于该画板和视口；其他页面按各自 Drafts 画板测量。
 
-- 实现组件时，先选原稿对应尺寸、变体和状态，核对控件尺寸、圆角和自动布局，再匹配文字家族、样式、字号、行高及颜色。
-- 阅读排版与颜色表时，用样本节点 ID 回查适用角色。同组频次用于导航，具体实例的语义以所在原稿为准。
-- 校验页面时，从导航骨架到内容区逐项检查，再按实际运行界面验证键盘操作、焦点及动态状态。
+## 0. 必读入口与权威顺序
 
-## 本地复刻
+1. [64 个 Figma 节点分类索引](../../../yinglong/组件终极形态/README.md)：按用户提供的原稿标题分类，找具体组件/页面。
+2. [64 个链接节点机器清单](../../../standards/figma-link-input.json)：精确 target node ID、预期原稿标题与分类。完整父 Canvas、SHA-256、直属一级节点和 Figma URL 由 CI 从原稿生成，并放入 Artifact 的 manifest.json。
+3. [64 个节点分类目录](../../../standards/figma-link-catalog.md)：人类可读的分类导航。
+4. [全量设计标准](../../../standards/README.md)：颜色、字体、变量、布局、组件、交互与矢量的字段规范。
+5. [应龙设计标准](../../../yinglong/设计标准.md) 和 [组件参考包](../../../yinglong/README.md)：解释原稿语义与既有设计体系。
+6. 具体组件的 `yinglong/组件终极形态/<node-id>.md`：完整结构拆解和原稿实例。
+7. 最新 GitHub Actions Artifact：`yinglong-64-figma-pages-and-standards`，包含64个 Canvas 完整子树的原始 JSONL、完整 Blob 表、图片资源、源元数据和 SQLite 标准库。
 
-需要复刻或移植到其他项目时，使用[源组件库](../../../yinglong/源组件库/README.md)。从标题索引选实际变体，查询本地组件树和实例母版，按原文字、尺寸、字体、图片、路径、绘制顺序和布局实现。直接从 images 取原图。验收时记录目标节点、字体环境、渲染尺寸和实际差异。
+若文字说明、页面截图、同名组件或历史值发生冲突，优先级为：**精确源节点/实例覆盖与母版绑定 → 当前 Figma 页面 → 已审核设计标准 → 文档说明 → 统计频次/推断**。不得凭组件名称、颜色频率或旧截图擅自统一冲突值。
+
+## 1. 用户指定的64个 Figma 节点（必须全部覆盖）
+
+用户提供的链接去重后为64个不同 target node ID，分为9类：
+
+| 分类 | 节点数 | 范围 |
+|---|---:|---|
+| 基础设计规范 | 1 | Styles 全局样式 |
+| 页面模板 | 1 | Template 页面模版 |
+| AI 体验 | 1 | AIChat |
+| 基础组件 | 4 | Button、Divider、Icon、Link |
+| 导航组件 | 9 | Menu、Anchor、BackTop、Breadcrumb、Dropdown、Pagination、Steps、StickyTool、Tabs |
+| 表单与数据输入 | 16 | Input、Select、Cascader、ColorPicker、Checkbox、Form、DatePicker、InputAdornment、InputNumber、Radio、Search、Slider、Switch、Transfer、Upload、TimePicker |
+| 数据展示 | 20 | List、Badge、Calendar、Card、Comment、Empty、Descriptions、ImageViewer、Collapse、Progress、QRCode、Rate、Skeleton、Statistic、Table、Avatar、Tag、Timeline、Tree、Tooltip |
+| 反馈与消息 | 7 | Loading、Alert、Message、Dialog、Drawer、Notification、Popconfirm |
+| 布局、排版与交互示例 | 5 | Layout-demo、Typography-demo、Swiper-demo、Watermark、Guide-demo |
+
+**完整性事实：**64个 target 节点对应64个 Canvas 页面。59个链接直接指向 Canvas；另外5个链接指向 Canvas 内的 Frame。Frame 的父 Canvas 全页也被纳入，避免只导出局部示例。按当前源版本，64个 Canvas 页面合计92,584条节点记录、653个直属一级节点。标题中的勾号/emoji 仅保留原稿命名，不代表验收状态。
+
+## 2. 选择源组件的强制流程
+
+每次生成前：
+1. 根据业务需求确定组件类别，再从分类索引找到原稿标题。
+2. 使用 `target_node_id` 和 `page_node_id` 定位；不要只按名称搜索。两个组件可能同名但属于不同源分支。
+3. 打开该组件 `.md` 拆解；必要时从最新 Artifact 的 `pages/<category>/<slug>/nodes.jsonl.gz` 查询完整节点树。
+4. 检查实例是否引用母版、变体属性、状态组、样式 ID、变量集合/mode、实例覆盖和隐藏/删除状态。
+5. 记录 `source`, `targetNodeId`, `pageNodeId`, `recordSha256`, 组件变体、状态、布局与业务插槽。未知值必须标为 blocker，不允许臆造。
+6. 只允许在经过审核的业务插槽中替换文案、数据、图片或业务内容；不允许擅自改变组件几何、字体、颜色、层级、间距、交互或响应行为。
+
+查询工具：
+```sh
+python3 tools/build_linked_page_manifest.py .private/standards/standards.sqlite .private/linked-page-manifest
+python3 tools/verify_linked_pages.py .private/standards/standards.sqlite --manifest .private/linked-page-manifest/manifest.json
+python3 tools/query_standard.py components <node-id> --group geometry
+python3 tools/query_standard.py components <node-id> --group layout
+python3 tools/query_standard.py components <node-id> --group paint
+python3 tools/query_standard.py components <node-id> --group typography
+```
+
+本地重新导出全部用户指定页面：
+```sh
+python3 tools/decode_kiwi.py yinglong/源组件库/应龙组件.fig .private/full-decode/components
+python3 tools/extract_standards.py .private/full-decode .private/standards components
+python3 tools/verify_linked_pages.py .private/standards/standards.sqlite
+python3 tools/build_linked_page_manifest.py .private/standards/standards.sqlite .private/linked-page-manifest
+python3 tools/verify_linked_pages.py .private/standards/standards.sqlite --manifest .private/linked-page-manifest/manifest.json
+python3 tools/export_linked_pages.py .private/full-decode/components .private/standards/standards.sqlite yinglong/源组件库/应龙组件.fig .private/linked-pages --manifest .private/linked-page-manifest/manifest.json
+```
+
+## 3. 设计标准九大属性域
+
+- Identity：源命名空间、节点 ID、可见性、版本。
+- Geometry：尺寸、位置、旋转、约束、变换。
+- Layout：Auto Layout、Padding、Gap、网格、对齐、裁切。
+- Paint：纯色、渐变、透明度、描边、圆角、阴影与效果。
+- Typography：字体家族/字重、字号、行高及其单位、字距、文字对齐、分段样式。
+- Bindings：样式 ID、变量集合、模式、别名、变量解析值。
+- Component：母版、实例、变体、属性定义、实例覆盖。
+- Interaction：原型触发器、动作、弹层、动画、时间参数。
+- Vector：原始路径、几何 Blob 引用、蒙版、导出设置。
+
+原稿中的定义值、页面实际使用值、历史/删除值必须区分。出现次数只用于检索，不用于批准 token。字体缺失、变量别名未解析、外部库不可用、Blob 未解析时，必须显式报告。
+
+## 4. Figma / React / Vue 一致性协议
+
+同一需求先生成一份 Design Plan，再分别编译：
+- Figma：优先复用原始组件实例与变体；保留组件属性、约束、Auto Layout、变量绑定、图层层级。
+- React：使用共享 token 与组件映射，业务差异仅通过批准的 props/slots 注入。
+- Vue：使用与 React 相同的 token、组件映射、props/slots 与状态矩阵，不得单独实现另一套视觉规则。
+- 匹配器 `core/match.mjs` 必须读取明确的 source approval 与 permitted business slots；未批准的匹配不能进入严格生成。
+- 禁止 React 与 Vue 各自硬编码颜色/间距/字体。公共样式放在共享包，组件逻辑按框架适配。
+- 无源组件、无状态定义或无批准映射时，严格复刻必须阻塞；可以提出“近似实现”，但必须标注差异，不能宣称完全一致。
+
+按 [设计执行协议](../../../core/design-protocol.md) 和 [设计计划 Schema](../../../core/design-plan.schema.json) 输出计划，执行：
+```sh
+python3 tools/check_plan.py plan.json
+node tools/compile.mjs request.json catalog.json approvals.json mappings.json output.json
+npm test
+npm run build
+npm run test:browser
+python3 validation/compare.py reference.png candidate.png --diff diff.png
+```
+
+## 5. 验收门槛
+
+执行 [64 项逐页验收清单](../../../validation/yinglong-64-page-acceptance.md)。每个原稿页面都要分别记录 Figma、React、Vue、视觉差异和交互结果；CI 成功不能代替人工视觉验收。
+
+
+每个组件和页面至少检查：
+- 结构：父子层级、组件实例/母版、变体、隐藏/裁切、Z 顺序。
+- 几何：宽高、坐标、约束、Auto Layout、Gap、Padding、响应式行为。
+- 视觉：字体实际加载、字号/行高/字距、颜色/透明度、边框、圆角、阴影、图标与图片。
+- 状态：Default、Hover、Active、Focus、Disabled、Loading、Empty、Error 等，仅按原稿实际定义检查，不擅自补状态。
+- 交互：点击/键盘/焦点、弹层、关闭、校验、异步反馈、滚动和动画。
+- 多端一致性：Figma 参考图、React 截图、Vue 截图使用相同视口和字体环境；记录差异图与数值。
+- 证据：每项验收绑定源 node ID、源记录 SHA-256、目标截图、运行环境和 reviewer。AI 不得代替真实审核人签字。
+
+## 6. 禁止事项
+
+- 不得遗漏本索引中的任何一个标题或节点 ID。
+- 不得把相同名称当作同一个组件；不得跨来源混用节点。
+- 不得把历史/隐藏/删除的设计值自动设为默认值。
+- 不得把原始解析成功描述为视觉复刻完成。
+- 不得把 React/Vue 合成截图一致描述为已完成 Figma 原稿视觉验收。
+- 不得把未授权的内部资产或字体文件加入公开仓库。
+- 不得在缺失源证据时补造 token、组件状态、交互或页面结构。
+
+## 7. 工程实现状态与本地索引
+
+- Native Figma plugin：`packages/figma/`。
+- Figma 原稿只读导出器：`tools/figma-exporter/`；归档工具：`tools/import_fig.py`。
+- React/Vue 适配器：`packages/react/`、`packages/vue/`；共享 token/样式：`packages/shared/`。
+- 本地索引：`tools/build_registry.py`、`tools/catalog.py`、`tools/search_catalog.py`、`tools/build_reference_index.py`。
+- 当前引擎与 demo 的边界见 `core/implementation-status.md`。
+
+源数据收录完整不等于所有组件均已实现或通过视觉回归；发布前必须满足 `validation/release_gate.py` 的真实证据要求。
+## Drafts 业务页面原稿
+
+复刻数据挖掘、数据需求、数据池、质检等业务页面时，先按[Drafts 页面目录](../../../yinglong/Drafts/README.md)匹配原稿标题与节点。使用 Drafts 目录的 query.py 读取目标树和实例覆盖，按 images.json 取图，再与组件规范对照。

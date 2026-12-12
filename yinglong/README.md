@@ -7,3 +7,7 @@
 原稿截图在 `figures/`。现有 v4 的图标、token 和组件谱系在 `assets/`，原有参考文档在 `v4参考/`。
 
 [应龙组件_终极形态索引](组件终极形态/README.md) 收录 64 个指定 Figma 节点的原稿标题、变体和样式记录。
+
+## 用户指定的64个 Figma 页面与组件
+
+按原稿标题分类的完整入口位于 [组件终极形态](组件终极形态/README.md)。机器目标清单位于 [figma-link-input.json](../standards/figma-link-input.json)，全部分类见 [figma-link-catalog.md](../standards/figma-link-catalog.md)。64个目标对应64个 Canvas 页面，5个 Frame 示例同时保留父 Canvas 全页上下文。完整源节点导出由 GitHub Actions Artifact 提供。

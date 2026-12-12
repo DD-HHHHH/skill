@@ -1,0 +1,102 @@
+
+name: Skill engine checks
+on:
+  push:
+    branches: ["skill/**"]
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm install --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - run: python -m compileall -q tools validation
+      - run: python -m unittest discover -s tests -p 'test_*.py'
+      - run: |
+          if python validation/release_gate.py core/release-report.example.json; then exit 1; fi
+      - run: python tools/build_reference_index.py
+      - run: node --check packages/figma/code.js
+      - run: node --check tools/figma-exporter/code.js
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: pip install Pillow
+      - run: python validation/compare.py .private/browser-test/react.png .private/browser-test/vue.png --diff .private/browser-test/diff.png
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/build_registry.py
+      - run: python tools/catalog.py
+      - run: python tools/build_variant_candidates.py
+      - run: python tools/build_reference_index.py
+
+  decode-existing-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y zstd
+      - run: python3 tools/decode_kiwi.py yinglong/源组件库/应龙组件.fig .private/full-decode/components
+      - run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path(".private/full-decode/components/summary.json").read_text())
+          assert s["nodeRecords"]==154584
+          assert s["pageCount"]==78
+          assert s["blobCount"]==19505
+          assert s["consumedBytes"]==s["decodedMessageBytes"]
+          assert s["duplicateNodeIds"]==0 and s["missingParentIds"]==0
+          print("Existing component source: exact record counts and full consumption verified")
+          PY
+
+      - run: python3 tools/extract_standards.py .private/full-decode .private/standards components
+      - run: |
+          python3 - <<'PY'
+          import json,sqlite3
+          from pathlib import Path
+          p=Path(".private/standards")
+          s=json.loads((p/"summary.json").read_text())["components"]
+          assert s["nodes"]==154584
+          assert s["definitionRecords"]==532
+          with sqlite3.connect(p/"standards.sqlite") as c:
+              assert c.execute("SELECT count(*) FROM standards").fetchone()[0]==154584
+              assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          print("Source-scoped standards extraction verified:",s["nodes"],s["definitionRecords"])
+          PY
+      - run: python3 tools/build_linked_page_manifest.py .private/standards/standards.sqlite .private/linked-page-manifest
+      - run: python3 tools/verify_linked_pages.py .private/standards/standards.sqlite --manifest .private/linked-page-manifest/manifest.json
+      - run: python3 tools/export_linked_pages.py .private/full-decode/components .private/standards/standards.sqlite yinglong/源组件库/应龙组件.fig .private/linked-pages --manifest .private/linked-page-manifest/manifest.json
+      - run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path(".private/linked-pages/index.json")
+          s=json.loads(p.read_text())
+          assert len(s["pages"])==64
+          assert s["verification"]["linked_targets"]==64
+          assert s["verification"]["page_subtree_node_records"]==92584
+          assert s["asset_image_count"]==505
+          print("All user-supplied Figma pages exported:",len(s["pages"]),s["verification"]["page_subtree_node_records"],"nodes",s["asset_image_count"],"images")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yinglong-64-figma-pages-and-standards
+          path: |
+            .private/standards/
+            .private/linked-pages/
+          compression-level: 1
+          retention-days: 30

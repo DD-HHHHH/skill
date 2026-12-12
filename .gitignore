@@ -1,0 +1,8 @@
+.private/
+*.local.json
+node_modules/
+dist/
+__pycache__/
+
+playwright-report/
+test-results/
