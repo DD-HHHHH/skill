@@ -1,0 +1,127 @@
+// Read only title-selected partitions from the repository's linked-pages export.
+import fs from "node:fs";
+import path from "node:path";
+import { gunzipSync } from "node:zlib";
+import { createHash } from "node:crypto";
+const guid = (g) => g && g.sessionID + ":" + g.localID;
+// Legacy Python exports may include non-finite layout values. Keep raw hashes
+// and distinguish unknown numbers from zero without rewriting quoted text.
+export function parseRecord(line) {
+  try {
+    return JSON.parse(line);
+  } catch (error) {
+    const safe = line.replace(/"(?:[^"\\]|\\.)*"|-?Infinity|NaN/g, (x) =>
+      x.startsWith('"') ? x : "null",
+    );
+    if (safe === line) throw error;
+    return JSON.parse(safe);
+  }
+}
+const cache = new Map();
+export function library(
+  t,
+  dir = process.env.YL_LINKED_PAGES || ".private/linked-pages",
+) {
+  const index = path.join(dir, "index.json");
+  if (!fs.existsSync(index)) return null;
+  const k = path.resolve(dir) + "#" + t.node_id;
+  if (cache.has(k)) return cache.get(k);
+  const data = JSON.parse(fs.readFileSync(index, "utf8"));
+  const pages = data.pages.filter(
+    (x) => x.target_node_id === t.node_id && x.title === t.title,
+  );
+  if (pages.length !== 1 || data.source.figma_file_key !== t.source_file_key)
+    throw Error("library identity mismatch " + t.title);
+  const p = pages[0],
+    file = path.join(dir, p.nodes_file);
+  const rows = new Map();
+  for (const line of gunzipSync(fs.readFileSync(file))
+    .toString()
+    .trimEnd()
+    .split("\n")) {
+    const { id, record: r } = parseRecord(line);
+    if (rows.has(id) || guid(r.guid) !== id)
+      throw Error("invalid identity " + id);
+    rows.set(id, {
+      id,
+      parent: guid(r.parentIndex?.guid),
+      name: r.name,
+      type: r.type,
+      recordSha256: createHash("sha256").update(line).digest("hex"),
+      children: [],
+      r,
+    });
+  }
+  if (
+    rows.size !== p.node_count ||
+    !rows.has(t.node_id) ||
+    !rows.has(p.page_node_id)
+  )
+    throw Error("incomplete partition");
+  for (const row of rows.values())
+    if (row.id !== p.page_node_id) {
+      const parent = rows.get(row.parent);
+      if (!parent) throw Error("missing parent " + row.id);
+      parent.children.push(row.id);
+    }
+  const seen = new Set();
+  function visit(id, hidden = false) {
+    const node = rows.get(id);
+    if (seen.has(id)) throw Error("cyclic subtree");
+    seen.add(id);
+    node.hidden =
+      hidden ||
+      node.r.visible === false ||
+      !!node.r.isSoftDeleted ||
+      node.r.phase === "REMOVED";
+    for (const child of node.children) visit(child, node.hidden);
+  }
+  visit(p.page_node_id);
+  if (seen.size !== rows.size) throw Error("disconnected partition");
+  const symbols = [...rows.values()]
+    .filter((n) => n.type === "SYMBOL" && !n.hidden)
+    .map(({ id, parent, name, recordSha256, r, children }) => ({
+      id,
+      parent,
+      name: name || "",
+      recordSha256,
+      w: r.size?.x,
+      h: r.size?.y,
+      radius: r.cornerRadius,
+      componentKey: r.componentKey || r.key,
+      childCount: children.length,
+      layout: r.stackMode,
+      gap: r.stackSpacing,
+      interactionKeys: Object.keys(r).filter((x) =>
+        /interaction|prototype|transition|reaction/i.test(x),
+      ),
+      properties: r.componentPropertyDefinitions || r.componentPropDefs,
+      fill: r.fillPaints?.find((f) => f.type === "SOLID" && f.visible !== false)
+        ?.color,
+    }));
+  const result = { page: p, rows, symbols };
+  cache.set(k, result);
+  return result;
+}
+export function describeSource(t, id) {
+  const lib = library(t);
+  if (!lib) return null;
+  const nodes = [];
+  function visit(i) {
+    const { r, children, ...info } = lib.rows.get(i);
+    nodes.push({
+      ...info,
+      children,
+      fields: Object.fromEntries(
+        Object.entries(r).filter(([key]) =>
+          /size|stack|padding|component|prototype|interaction|transition|styleId|paint|radius|symbolData|boundVariable|font/i.test(
+            key,
+          ),
+        ),
+      ),
+    });
+    children.forEach(visit);
+  }
+  visit(id);
+  return nodes;
+}

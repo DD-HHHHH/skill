@@ -25,7 +25,7 @@ export function compileRequest(request,catalog,approvals,mappings){
  const map=new Map();
  for(const m of mappings){if(!plain(m)||!nonempty(m.namespace)||!nonempty(m.nodeId))throw Error("invalid mapping");const k=sourceKey(m);if(map.has(k))throw Error("duplicate mapping "+k);map.set(k,m);}
  const targets=request.outputs??["figma","react","vue"];
- if(!Array.isArray(targets)||!targets.length||new Set(targets).size!==targets.length||targets.some(x=>!["figma","react","vue"].includes(x)))throw Error("invalid outputs");
+ if(!Array.isArray(targets)||!targets.length||new Set(targets).size!==targets.length||targets.some(x=>!["figma","react","vue","html"].includes(x)))throw Error("invalid outputs");
  const webNeeded=targets.some(x=>x!=="figma"),figmaNeeded=targets.includes("figma");
  const approved=new Set(approvals.map(sourceKey));
  const layout=request.layout;
