@@ -2,6 +2,17 @@
 
 The original design evidence is retained in `yinglong/`. The cross-target engine is under development; no unverified implementation is an exact replica.
 
+## 离线设计知识库
+
+从 [资源目录和设计规范](knowledge/README.md) 开始。完整检出后可直接打开 [本地样本](knowledge/index.html)，或运行以下命令。原型转换需要仓库依赖和本机 Chrome。
+
+    python tools/knowledge.py build
+    python tools/knowledge.py find --title 数据挖掘 --kind FRAME
+    python tools/knowledge.py show drafts 108762:301718 --tree
+    node tools/prototype.mjs "原型.html" ".private/preview"
+
+原稿已有完整图层时可直接使用仓库。以下流程供补录、增量校准和重新解码使用。
+
 ## Local workflow
 
 1. Keep company design assets private and obtain permission before distributing them. Do not commit new exports or private registries to a public repository.

@@ -22,24 +22,46 @@ export function library(
   t,
   dir = process.env.YL_LINKED_PAGES || ".private/linked-pages",
 ) {
-  const index = path.join(dir, "index.json");
+  const useBundled =
+    !process.env.YL_LINKED_PAGES &&
+    dir === ".private/linked-pages" &&
+    fs.existsSync("knowledge/catalog.json");
+  const index = useBundled
+    ? "knowledge/catalog.json"
+    : path.join(dir, "index.json");
   if (!fs.existsSync(index)) return null;
   const k = path.resolve(dir) + "#" + t.node_id;
   if (cache.has(k)) return cache.get(k);
   const data = JSON.parse(fs.readFileSync(index, "utf8"));
-  const pages = data.pages.filter(
-    (x) => x.target_node_id === t.node_id && x.title === t.title,
-  );
+  const pages = (
+    useBundled
+      ? data.components
+          .filter((x) => x.target === t.node_id)
+          .map((x) => ({
+            title: x.targetTitle,
+            target_node_id: x.target,
+            page_node_id: x.page,
+            nodes_file: x.file,
+            node_count: x.rows,
+            sha256: x.sha256,
+          }))
+      : data.pages
+  ).filter((x) => x.target_node_id === t.node_id && x.title === t.title);
   if (pages.length !== 1 || data.source.figma_file_key !== t.source_file_key)
     throw Error("library identity mismatch " + t.title);
   const p = pages[0],
-    file = path.join(dir, p.nodes_file);
+    file = useBundled ? p.nodes_file : path.join(dir, p.nodes_file);
+  const binary = fs.readFileSync(file);
+  if (
+    useBundled &&
+    createHash("sha256").update(binary).digest("hex") !== p.sha256
+  )
+    throw Error("partition changed: " + file);
   const rows = new Map();
-  for (const line of gunzipSync(fs.readFileSync(file))
-    .toString()
-    .trimEnd()
-    .split("\n")) {
-    const { id, record: r } = parseRecord(line);
+  for (const line of gunzipSync(binary).toString().trimEnd().split("\n")) {
+    const item = parseRecord(line);
+    const id = item.id,
+      r = useBundled ? item : item.record;
     if (rows.has(id) || guid(r.guid) !== id)
       throw Error("invalid identity " + id);
     rows.set(id, {
@@ -63,6 +85,16 @@ export function library(
       const parent = rows.get(row.parent);
       if (!parent) throw Error("missing parent " + row.id);
       parent.children.push(row.id);
+    }
+  if (useBundled)
+    for (const node of rows.values()) {
+      const expected = new Set(node.children);
+      if (
+        node.r.children.length !== expected.size ||
+        node.r.children.some((id) => !expected.delete(id))
+      )
+        throw Error("child order source inconsistent " + node.id);
+      node.children = node.r.children;
     }
   const seen = new Set();
   function visit(id, hidden = false) {
@@ -96,6 +128,10 @@ export function library(
         /interaction|prototype|transition|reaction/i.test(x),
       ),
       properties: r.componentPropertyDefinitions || r.componentPropDefs,
+      variantValues: r.variantPropSpecs,
+      styleBindings: Object.fromEntries(
+        Object.entries(r).filter(([k]) => k.startsWith("styleId")),
+      ),
       fill: r.fillPaints?.find((f) => f.type === "SOLID" && f.visible !== false)
         ?.color,
     }));

@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-// Prefer the existing linked-pages artifact. With a full checkout, rebuild it once
-// via the same V2 tools, leaving existing local evidence databases untouched.
+// Prefer repository partitions. Keep V2 artifacts and explicit overrides available.
 export function ensureLibrary() {
+  if (!process.env.YL_LINKED_PAGES && fs.existsSync("knowledge/catalog.json"))
+    return { linked: "knowledge/catalog.json", format: "repository-layers" };
   const linked = process.env.YL_LINKED_PAGES || ".private/linked-pages";
   const fig = "yinglong/源组件库/应龙组件.fig";
   if (fs.existsSync(path.join(linked, "index.json"))) return { linked };

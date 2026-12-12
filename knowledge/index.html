@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>应龙 · 设计样本</title>
+  <link rel="stylesheet" href="../yinglong/assets/arena-tokens.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--arena-text);
+      background: var(--arena-canvas);
+      font: 14px/1.6 var(--arena-font-ui);
+    }
+    main {
+      max-width: 1050px;
+      margin: auto;
+      padding: 44px 26px;
+    }
+    header,
+    section {
+      background: white;
+      padding: 26px 32px;
+      border: 1px solid var(--arena-divider);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    header {
+      border-top: 4px solid var(--arena-primary);
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+      margin: 6px 0;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+    small,
+    code {
+      color: var(--arena-secondary);
+    }
+    code {
+      font:
+        13px/1.6 Consolas,
+        monospace;
+      overflow-wrap: anywhere;
+    }
+    button {
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid var(--arena-border);
+      border-radius: 6px;
+      padding: 6px 14px;
+    }
+    button[aria-pressed="true"] {
+      color: var(--arena-primary);
+      border-color: currentColor;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .tile {
+      padding: 20px 16px;
+      text-align: left;
+      min-width: 140px;
+    }
+    .tile img,
+    .tile span,
+    .tile code {
+      display: block;
+      margin: 5px 0;
+    }
+    #active {
+      padding: 0;
+      border: none;
+      background: none;
+      line-height: 0;
+    }
+    #active img {
+      display: block;
+      width: 52px;
+      height: 32px;
+    }
+    #active:disabled {
+      cursor: default;
+    }
+    aside {
+      padding: 24px 16px;
+      background: var(--arena-surface-subtle);
+      border-radius: 8px;
+      margin-top: 18px;
+    }
+    p {
+      color: var(--arena-secondary);
+    }
+    .sw {
+      height: 24px;
+      width: 24px;
+      border-radius: 4px;
+      background: var(--arena-primary);
+    }
+    #stage {
+      width: 100%;
+      height: auto;
+      max-height: 700px;
+      object-fit: contain;
+      margin-top: 14px;
+    }
+    a {
+      color: var(--arena-primary);
+    }
+  </style>
+  <main>
+    <header>
+      <small>YINGLONG　 /　 DESIGN LIBRARY</small>
+      <h1>应龙设计样本</h1>
+      <p>
+        离线查看原始组件状态和业务画板索引。样本用于核对设计，不代表前端实现已通过审批。
+      </p>
+      <div class="row">
+        <i class="sw"></i><code>Brand7-Normal　#5755FF　·　16:58</code
+        ><code>Body/Medium　14 / 22　·　21:108</code>
+      </div>
+    </header>
+    <section>
+      <h2>Button 按钮</h2>
+      <p>主按钮 · 中尺寸 · 无图标 · 52 × 32 px　/　组件集 22709:32356</p>
+      <div id="states" class="row"></div>
+      <aside class="row">
+        <button id="active" aria-label="按钮">
+          <img alt="按钮" id="face" src="22709-33461.png" /></button
+        ><output id="info"></output
+        ><label><input type="checkbox" id="lock" /> 禁用</label
+        ><small>悬停、按下或选择上方状态以对照源图</small>
+      </aside>
+      <p>四张图片来自 Figma 组件实例的原始导出。交互控件只负责切换参考图。</p>
+    </section>
+    <section>
+      <h2>数据挖掘</h2>
+      <p>
+        按视图查看候选画板。列表、卡片、记录和我的来自真实原型的状态检索。其余保持原稿标题。
+      </p>
+      <div class="row" id="pages"></div>
+      <aside>
+        <code id="query"></code>
+        <p>
+          原稿结构预览 · 紫色为组件实例，灰色为图层边界。悬停或点击图层可查看
+          Node ID。文字和原图已省略。
+        </p>
+        <svg
+          id="board"
+          style="
+            display: block;
+            width: 100%;
+            max-height: 530px;
+            background: white;
+          "
+          aria-label="所选画板图层"
+        ></svg>
+        <output id="node"></output>
+        <p id="hint">选择本地参考图目录后可逐页对照，图片不会上传。</p>
+        <input id="files" type="file" accept="image/png" multiple /><img
+          hidden
+          id="stage"
+          alt="本地画板参考图"
+        />
+      </aside>
+    </section>
+    <section>
+      <h2>原稿图标</h2>
+      <div class="row" id="icons"></div>
+    </section>
+    <script src="geometry.js"></script>
+    <script>
+      function renderBoard(id) {
+        const [w, h, layers] = geometry[id],
+          svg = el("board");
+        svg.replaceChildren();
+        svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+        el("node").textContent =
+          w + " × " + h + " px · " + layers.length + " 个可见图层边界";
+        for (const [key, kind, a, b, c, d, x, y, width, height] of layers) {
+          const r = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "rect",
+          );
+          const color =
+            kind === "INSTANCE"
+              ? "var(--arena-primary)"
+              : "var(--arena-secondary)";
+          for (const [name, value] of Object.entries({
+            width,
+            height,
+            transform: "matrix(" + [a, b, c, d, x, y].join(" ") + ")",
+            fill: color,
+            stroke: color,
+            "fill-opacity": kind === "INSTANCE" ? 0.12 : 0.018,
+            "stroke-opacity": 0.45,
+          }))
+            r.setAttribute(name, value);
+          r.onpointerenter = r.onclick = () => {
+            r.setAttribute("stroke-opacity", 1);
+            el("node").textContent =
+              key + " · " + kind + " · " + width + " × " + height;
+          };
+          r.onpointerleave = () => r.setAttribute("stroke-opacity", 0.45);
+          svg.append(r);
+        }
+      }
+      const el = (id) => document.getElementById(id);
+      const states = [
+        ["默认", 33461],
+        ["悬停", 33389],
+        ["按下", 33317],
+        ["禁用", 33245],
+      ];
+      function show(i) {
+        const [label, id] = states[i];
+        el("face").src = "22709-" + id + ".png";
+        el("info").textContent = label + "　22709:" + id;
+        el("active").disabled = el("lock").checked = i === 3;
+        [...el("states").children].forEach((b, j) =>
+          b.setAttribute("aria-pressed", String(i === j)),
+        );
+      }
+      states.forEach(([label, id], i) => {
+        let b = document.createElement("button");
+        b.className = "tile";
+        b.innerHTML =
+          '<img alt="" src="22709-' +
+          id +
+          '.png"><span>' +
+          label +
+          "</span><code>22709:" +
+          id +
+          "</code>";
+        b.onclick = () => show(i);
+        el("states").append(b);
+      });
+      el("lock").onchange = (e) => show(e.target.checked ? 3 : 0);
+      for (const [event, i] of Object.entries({
+        pointerenter: 1,
+        pointerleave: 0,
+        pointerdown: 2,
+        pointerup: 1,
+        blur: 0,
+      }))
+        el("active").addEventListener(event, () => {
+          if (!el("lock").checked) show(i);
+        });
+      show(0);
+      const pages = [
+        ["列表", "108762:301718"],
+        ["卡片", "108732:251141"],
+        ["任务记录", "108821:256997"],
+        ["我的", "108828:271513"],
+        ["数据挖掘 05", "108828:279887"],
+        ["数据挖掘 06", "108840:373693"],
+        ["任务概览", "108922:390940"],
+      ];
+      let current = 0,
+        src = "";
+      function pick(i) {
+        current = i;
+        const id = pages[i][1],
+          name = id.replace(":", "-") + ".png";
+        el("query").textContent =
+          "python tools/knowledge.py show drafts " + id + " --tree";
+        renderBoard(id);
+        const file = [...el("files").files].find((f) => f.name === name);
+        if (src) URL.revokeObjectURL(src);
+        el("stage").hidden = !file;
+        el("hint").textContent = file
+          ? name
+          : "可选择本地参考图 " + name + "（支持多选）。";
+        if (file) {
+          src = URL.createObjectURL(file);
+          el("stage").src = src;
+        }
+        Array.from(el("pages").children).forEach((b, j) =>
+          b.setAttribute("aria-pressed", String(i === j)),
+        );
+      }
+      pages.forEach(([title], i) => {
+        const b = document.createElement("button");
+        b.textContent = title;
+        b.onclick = () => pick(i);
+        el("pages").append(b);
+      });
+      el("files").onchange = () => pick(current);
+      pick(0);
+      for (const name of [
+        "keyboard",
+        "send-task",
+        "previous-frame",
+        "play-toggle",
+        "next-frame",
+        "slice-panel-icon",
+        "trajectory-panel-icon",
+      ]) {
+        let i = document.createElement("img");
+        i.src = "../yinglong/原稿图标/" + name + ".svg";
+        i.height = 24;
+        i.alt = i.title = name;
+        el("icons").append(i);
+      }
+    </script>
+  </main>
+</html>

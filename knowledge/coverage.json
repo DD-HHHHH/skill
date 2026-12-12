@@ -1,0 +1,140 @@
+{
+  "partitions": {
+    "drafts": 15,
+    "components": 79
+  },
+  "sourceRows_emptyTitles_variants_interactions": [
+    [
+      "components",
+      154584,
+      0,
+      21411,
+      8057
+    ],
+    [
+      "drafts",
+      371993,
+      1,
+      42912,
+      8702
+    ]
+  ],
+  "instancesByMasterType": [
+    [
+      "components",
+      null,
+      755
+    ],
+    [
+      "components",
+      "COMPONENT",
+      59028
+    ],
+    [
+      "drafts",
+      "COMPONENT",
+      71645
+    ]
+  ],
+  "variantParents": [
+    [
+      "components",
+      "CANVAS",
+      1372
+    ],
+    [
+      "components",
+      "COMPONENT_SET",
+      20038
+    ],
+    [
+      "components",
+      "SECTION",
+      1
+    ],
+    [
+      "drafts",
+      "CANVAS",
+      3
+    ],
+    [
+      "drafts",
+      "COMPONENT_SET",
+      42909
+    ]
+  ],
+  "references_total_missing": [
+    [
+      "components",
+      "style",
+      111784,
+      37
+    ],
+    [
+      "components",
+      "transition",
+      8105,
+      34
+    ],
+    [
+      "drafts",
+      "transition",
+      8779,
+      2735
+    ]
+  ],
+  "documents": 70480,
+  "assets": {
+    "paths": 1443,
+    "unique": 994
+  },
+  "observations": 7497,
+  "definitions": 1700,
+  "sameTitleGroups": {
+    "CANVAS / different-context": 2,
+    "COMPONENT_SET / different-context": 121,
+    "COMPONENT / different-context": 10907,
+    "COMPONENT / variant-candidates": 2667,
+    "COMPONENT / inspect-subtrees": 59,
+    "COMPONENT_SET / inspect-subtrees": 57,
+    "FRAME / different-context": 43,
+    "FRAME / inspect-subtrees": 52
+  },
+  "businessFrames": 918,
+  "equivalentFrameGroups": [
+    [
+      "103069:319201",
+      "105664:214627"
+    ],
+    [
+      "106075:82455",
+      "106075:113133"
+    ],
+    [
+      "4141:126570",
+      "4373:108486"
+    ],
+    [
+      "4141:126639",
+      "4373:108555"
+    ],
+    [
+      "4141:128169",
+      "4373:89097"
+    ],
+    [
+      "4141:128275",
+      "4373:89203"
+    ],
+    [
+      "101118:119736",
+      "101118:123576"
+    ],
+    [
+      "102586:173399",
+      "102586:173402"
+    ]
+  ],
+  "deltaRows": 165,
+  "newIDs": 154
+}

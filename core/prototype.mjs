@@ -28,15 +28,18 @@ export function retrieve(a, viewport) {
       .filter((x) => x.length >= 2 && x.length < 40),
   );
   const title = norm(a.title.split(/[·|—]/)[0]);
+  const changes = json("knowledge/updates.json");
+  const names = new Map(changes.rows.map((row) => [row[0], row[3]]));
   const pages = Object.entries(json(source + "pages.json"))
     .map(([id, name]) => {
-      const t = norm(name);
+      const live = names.get(id.replace("-", ":"));
+      const t = norm(live || name);
       return {
         id,
         name,
         score: !t
           ? 0
-          : title === t
+          : title === t || title === norm(name)
             ? 100
             : title.includes(t) || (t.includes(title) && title)
               ? 60
@@ -60,6 +63,7 @@ export function retrieve(a, viewport) {
     if (map.size !== rows.length) throw Error("duplicate IDs");
     const root = map.get(p.id.replace("-", ":"));
     for (const id of root.children) {
+      if (changes.absent.includes(id)) continue;
       const b = map.get(id);
       if (b.type !== "FRAME" || !index.includes(id)) continue;
       const tree = walk(b, map),
@@ -107,13 +111,14 @@ export function retrieve(a, viewport) {
       const cardScore = cardCount >= 3 && repeat >= 3 ? 18 : 0;
       const score =
         cardScore +
-        (norm(b.name) === norm(p.name) ? 30 : 0) +
+        (norm(changes.rename[id] || b.name) === norm(p.name) ? 30 : 0) +
         hits.length * 2 +
         structure.length * 3 +
         geometry * 10;
       boards.push({
         id,
-        title: b.name,
+        title: changes.rename[id] || b.name,
+        snapshotTitle: b.name,
         parent: p.id.replace("-", ":"),
         file,
         size: b.size,
@@ -187,16 +192,7 @@ function sample(png, n) {
 }
 const cache = new Map();
 export function search(q, category) {
-  const aliases = {
-    查询: "Search",
-    搜索框: "Search",
-    筛选器: "Select",
-    下拉框: "Select",
-    页签: "Tabs",
-    侧栏: "Menu",
-    弹窗: "Dialog",
-    状态标签: "Tag",
-  };
+  const aliases = json("knowledge/aliases.json");
   q = Object.hasOwn(aliases, q) ? aliases[q] : q;
   const { targets, source_file_key } = json("standards/figma-link-input.json");
   return targets

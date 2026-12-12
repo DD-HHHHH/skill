@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bytes": 65616935,
+    "sha256": "521483962e224ad39dbd6b4789af8cdc0772db4425e492e1f57bdb902e89fdc1",
+    "canvasSHA256": "4ef29a9a1a2327da1c9a47e02cba2b319bdd6cfc5923b552d2f176533aa9dc40",
+    "images": 505,
+    "crc": "passed",
+    "identicalImages": 505
+  },
+  "drafts": {
+    "bytes": 231911598,
+    "sha256": "a9a8b84ec8a88edf5f994ce658218e98d6cf49443dc9ed091a252dd198d4192a",
+    "canvasSHA256": "83067aaa2141dcc3cc1fe63babb3f145fc005e31ef18cc3448c5c906835017f8",
+    "images": 919,
+    "crc": "passed",
+    "identicalImages": 919
+  }
+}

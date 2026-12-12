@@ -7,6 +7,12 @@ description: 在设计、实现或评审应龙 Arena 桌面 UI 时查阅完整 F
 
 本 Skill 的目标是：让不同项目复用应龙设计体系时，保留原稿视觉语言、组件结构、布局行为与交互规则，只替换明确允许的业务内容。Figma、React、Vue 必须共用同一份 source mapping，不允许三个目标各自猜测设计。
 
+## 本地设计知识库
+
+先看 [离线检索说明](../../../knowledge/README.md)。可信原型先扫描 DOM、CSS、模块、字段、资源和交互，再按原始 Title 与关键词检索。首次使用 Python 检索或原稿更新后运行 python tools/knowledge.py build。按命中的 namespace 和 Node ID 执行 python tools/knowledge.py show drafts 108762:301718 --tree。示例 ID 不能作为默认画板。用父级、业务字段、尺寸、布局与实例证据比较全部同名候选，依次判定页面、模块和组件。
+
+用 masterReferences 回查同文件母版，核对 variantValues、交互、子节点样式和本地素材。跨文件仅凭相同 ID 或 Title 无法证明绑定。查阅 knowledge/updates.json 时区分几何快照和原始图层。先保存映射计划再渲染。标明缺失、歧义、未审批和保留的原型行为。使用仓库图层即可离线工作，用户无需打开 Figma。新增资产按内容哈希复用，重命名和不同版本保留证据。
+
 ## HTML 原型转换
 
 对可信本地原型，在本仓库根目录安装依赖后运行 node tools/prototype.mjs "原型.html" "独立输出目录"。不要预选画板或复制旧模板。先检查 source-ast.json、manifest.json、交互记录，再用 retrieval.json 核查现有 Drafts Title、分区、同名画板及完整子树。检查 mapping.json 的模块、实例、原始库 Title、变体与证据，结合 states.json 检查动态界面。
@@ -20,7 +26,7 @@ description: 在设计、实现或评审应龙 Arena 桌面 UI 时查阅完整 F
 4. [全量设计标准](../../../standards/README.md)：颜色、字体、变量、布局、组件、交互与矢量的字段规范。
 5. [应龙设计标准](../../../yinglong/设计标准.md) 和 [组件参考包](../../../yinglong/README.md)：解释原稿语义与既有设计体系。
 6. 具体组件的 `yinglong/组件终极形态/<node-id>.md`：完整结构拆解和原稿实例。
-7. 最新 GitHub Actions Artifact：`yinglong-64-figma-pages-and-standards`，包含64个 Canvas 完整子树的原始 JSONL、完整 Blob 表、图片资源、源元数据和 SQLite 标准库。
+7. 可选复核材料 GitHub Actions Artifact：`yinglong-64-figma-pages-and-standards`，包含64个 Canvas 完整子树的原始 JSONL、完整 Blob 表、图片资源、源元数据和 SQLite 标准库。
 
 若文字说明、页面截图、同名组件或历史值发生冲突，优先级为：**精确源节点/实例覆盖与母版绑定 → 当前 Figma 页面 → 已审核设计标准 → 文档说明 → 统计频次/推断**。不得凭组件名称、颜色频率或旧截图擅自统一冲突值。
 
@@ -47,7 +53,7 @@ description: 在设计、实现或评审应龙 Arena 桌面 UI 时查阅完整 F
 每次生成前：
 1. 根据业务需求确定组件类别，再从分类索引找到原稿标题。
 2. 使用 `target_node_id` 和 `page_node_id` 定位；不要只按名称搜索。两个组件可能同名但属于不同源分支。
-3. 打开该组件 `.md` 拆解；必要时从最新 Artifact 的 `pages/<category>/<slug>/nodes.jsonl.gz` 查询完整节点树。
+3. 打开该组件 `.md` 拆解；按组件 Node ID 从本地 components 分区读取完整子树。
 4. 检查实例是否引用母版、变体属性、状态组、样式 ID、变量集合/mode、实例覆盖和隐藏/删除状态。
 5. 记录 `source`, `targetNodeId`, `pageNodeId`, `recordSha256`, 组件变体、状态、布局与业务插槽。未知值必须标为 blocker，不允许臆造。
 6. 只允许在经过审核的业务插槽中替换文案、数据、图片或业务内容；不允许擅自改变组件几何、字体、颜色、层级、间距、交互或响应行为。
